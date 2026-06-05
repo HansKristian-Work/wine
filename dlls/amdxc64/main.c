@@ -48,13 +48,7 @@ static BOOL check_fsr4_supported(ID3D12Device *device)
         return FALSE;
 
     ret = ID3D12DeviceExt3_SupportsAGSExtension(ext, D3D12_AGS_EXTENSION_WMMA_FP8_NATIVE);
-
-    if (!ret)
-    {
-        const char *env = getenv("DXIL_SPIRV_CONFIG");
-        if (env && !strcmp(env, "wmma_rdna3_workaround"))
-            ret = ID3D12DeviceExt3_SupportsAGSExtension(ext, D3D12_AGS_EXTENSION_WMMA_FP8);
-    }
+    /* Upstream Proton only exposes FP8 if natively supported. */
 
     ID3D12DeviceExt3_Release(ext);
     return ret;
